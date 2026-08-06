@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemchat</title>
+    <link rel="stylesheet" href="style.css?v=layout2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <main class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark"><i class="fa-solid fa-gem"></i></div>
+                <div>
+                    <h1>Gemchat</h1>
+                    <span>AI chatbot workspace</span>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button id="clearBtn" class="icon-button" title="Clear chat" aria-label="Clear chat">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+                <button id="speakerBtn" class="icon-button" title="Speaker on/off" aria-label="Speaker on/off">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <select id="languageSelect" class="language-select" title="Answer language" aria-label="Answer language">
+                    <option value="auto">Auto</option>
+                    <option value="hinglish">Hinglish</option>
+                    <option value="hindi">Hindi</option>
+                    <option value="english">English</option>
+                </select>
+                <button id="themeBtn" class="icon-button" title="Toggle theme" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="login.html" class="icon-button" title="Login" aria-label="Login">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+            </div>
+
+            <nav class="tool-list" aria-label="Workspace tools">
+                <button class="active" data-tool="chat"><i class="fa-solid fa-message"></i><span>Chat</span></button>
+                <button data-tool="pdf"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></button>
+                <button data-tool="image"><i class="fa-solid fa-image"></i><span>Images</span></button>
+                <button data-tool="search"><i class="fa-solid fa-globe"></i><span>Search</span></button>
+                <button data-tool="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+            </nav>
+
+            <div id="toolPanel" class="tool-panel hidden">
+                <form class="feature-card hidden" id="pdfPanel">
+                    <h3><i class="fa-solid fa-file-pdf"></i> PDF Chat</h3>
+                    <input type="file" id="pdfFile" accept="application/pdf">
+                    <input type="text" id="pdfQuestion" placeholder="Ask a question about the PDF">
+                    <button type="submit" class="feature-button">Ask PDF</button>
+                </form>
+
+                <form class="feature-card hidden" id="imagePanel">
+                    <h3><i class="fa-solid fa-image"></i> Image Chat</h3>
+                    <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp">
+                    <input type="text" id="imageQuestion" placeholder="Ask about the image">
+                    <button type="submit" class="feature-button">Analyze Image</button>
+                </form>
+
+                <form class="feature-card hidden" id="searchPanel">
+                    <h3><i class="fa-solid fa-globe"></i> Web Search</h3>
+                    <input type="text" id="searchQuery" placeholder="Search a topic">
+                    <button type="submit" class="feature-button">Search</button>
+                </form>
+
+                <div class="feature-card hidden" id="settingsPanel">
+                    <h3><i class="fa-solid fa-gear"></i> Settings</h3>
+                    <button type="button" class="feature-button" id="settingsClearBtn">Clear Chat History</button>
+                    <button type="button" class="feature-button secondary" id="settingsHealthBtn">Check Backend</button>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Gemchat Core</strong>
+                    <small id="apiStatus">Checking...</small>
+                </div>
+            </div>
+        </aside>
+
+        <section class="chat-panel" aria-label="AI chat">
+            <header class="chat-header">
+                <div>
+                    <p class="eyebrow">Gemchat assistant</p>
+                    <h2 id="panelTitle">Ask, learn, search, create</h2>
+                </div>
+            </header>
+
+            <div id="chatBox" class="chat-box">
+                <div class="message bot">
+                    <span class="avatar"><i class="fa-solid fa-robot"></i></span>
+                    <div class="bubble">
+                        <strong>Hello, I am Gemchat.</strong>
+                        <p>Ask a question, chat with PDFs, analyze images, search the web, or get a clear explanation in your language.</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="input-area" id="chatForm">
+                <button type="button" id="voiceBtn" class="icon-button" title="Voice input" aria-label="Voice input">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <input type="text" id="message" placeholder="Message Gemchat..." autocomplete="off">
+                <button type="submit" class="send-button" title="Send" aria-label="Send message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+
+        </section>
+    </main>
+
+    <script src="script.js?v=gemchat5"></script>
+    <script src="voice.js?v=gemchat5"></script>
+    <script src="theme.js?v=gemchat5"></script>
+</body>
+</html>
